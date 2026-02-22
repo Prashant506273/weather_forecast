@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Weather App</title>
+
+<style>
+body {
+    background: #74b9ff;
+    font-family: Arial, sans-serif;
+}
+
+.weather-container {
+    background: white;
+    width: 320px;
+    padding: 20px;
+    margin: 100px auto;
+    text-align: center;
+    border-radius: 10px;
+}
+
+input {
+    width: 90%;
+    padding: 8px;
+    margin-bottom: 10px;
+}
+
+button {
+    padding: 8px 15px;
+    cursor: pointer;
+}
+
+#result {
+    margin-top: 15px;
+    font-size: 16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="weather-container">
+    <h2>Weather App 🌦️</h2>
+
+    <input type="text" id="city" placeholder="Enter city name">
+    <br>
+
+    <button onclick="getWeather()">Check Weather</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+
+const apiKey = "e14455774cc284f4a0d51a21d9ec5a98"; 
+
+function getWeather() {
+    const result = document.getElementById("result");
+    const cityInput = document.getElementById("city").value.trim();
+
+    if (cityInput === "") {
+        result.innerHTML = "❗ City name daalo";
+        return;
+    }
+
+    const city = encodeURIComponent(cityInput);
+
+    const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+
+    fetch(url)
+        .then(response => response.json())
+        .then(data => {
+            console.log(data); // DEBUG ke liye
+
+            if (data.cod != 200) {   // ⚠️ loose check
+                result.innerHTML = "❌ City not found";
+                return;
+            }
+
+            result.innerHTML = `
+                <h3>${data.name}</h3>
+                <p>🌡️ Temperature: ${data.main.temp} °C</p>
+                <p>☁️ Weather: ${data.weather[0].main}</p>
+                <p>💧 Humidity: ${data.main.humidity}%</p>
+                <p>💨 Wind Speed: ${data.wind.speed} m/s</p>
+            `;
+        })
+        .catch(() => {
+            result.innerHTML = "⚠️ Error loading data";
+        });
+}
+</script>
+
+
+</script>
+
+</body>
+</html>
